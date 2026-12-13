@@ -71,6 +71,92 @@ document.addEventListener("DOMContentLoaded", () => {
     return `${year}-${month}-${day}`;
   }
 
+  // シューズの使用率・交換目安
+  function createLifeIndicator(shoe) {
+
+    const percent =
+      shoe.distance / shoe.target * 100;
+
+    const remaining = roundDistance(
+      shoe.target - shoe.distance
+    );
+
+    const life = document.createElement("div");
+    life.className = "shoe-life";
+
+    let status = "使用中";
+
+    if (percent >= 100) {
+      life.classList.add("overdue");
+      status = "交換目安到達";
+    } else if (percent >= 80) {
+      life.classList.add("warning");
+      status = "交換検討";
+    }
+
+    const heading = document.createElement("div");
+    heading.className = "life-heading";
+
+    const label = document.createElement("span");
+    label.className = "life-label";
+    label.textContent = "使用率";
+
+    const rate = document.createElement("span");
+    rate.className = "life-percent";
+    rate.textContent =
+      (Math.floor(percent * 10) / 10).toFixed(1) + "%";
+
+    heading.append(label, rate);
+
+    // 使用率バー
+    const track = document.createElement("div");
+    track.className = "life-track";
+
+    const fill = document.createElement("div");
+    fill.className = "life-fill";
+
+    fill.style.width =
+      Math.min(100, Math.max(0, percent)) + "%";
+
+    track.appendChild(fill);
+
+    // 交換目安と使用状態
+    const details = document.createElement("div");
+    details.className = "life-details";
+
+    const target = document.createElement("span");
+    target.className = "life-target";
+    target.textContent =
+      "交換目安：" + formatDistance(shoe.target) + " km";
+
+    const state = document.createElement("span");
+    state.className = "life-status";
+    state.textContent = status;
+
+    details.append(target, state);
+
+    // 交換目安までの残り距離
+    const rest = document.createElement("div");
+    rest.className = "life-remaining";
+
+    if (remaining > 0) {
+      rest.textContent =
+        "交換目安まで残り " +
+        formatDistance(remaining) + " km";
+    } else if (remaining === 0) {
+      rest.textContent = "交換目安に到達しました";
+    } else {
+      rest.textContent =
+        "交換目安を " +
+        formatDistance(Math.abs(remaining)) +
+        " km 超過";
+    }
+
+    life.append(heading, track, details, rest);
+
+    return life;
+  }
+  
   // ホーム画面の更新
   function renderHome() {
 
@@ -129,7 +215,13 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       actions.append(edit, remove);
-      card.append(meta, name, distance, target, actions);
+            card.append(
+        meta,
+        name,
+        distance,
+        createLifeIndicator(shoe),
+        actions
+      );
       list.appendChild(card);
 
     });
