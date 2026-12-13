@@ -406,3 +406,141 @@ main {
   font-weight: 600;
   margin-top: 10px;
 }
+/* STEP 5-5：集計カード */
+
+.summary-wide {
+  grid-column: 1 / -1;
+}
+
+#shoe-count {
+  color: #237b61;
+}
+
+#retired-count {
+  color: #718079;
+}
+
+
+/* 走行履歴画面 */
+
+.history-filter {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.history-filter label {
+  display: block;
+  font-size: 13px;
+  color: #718079;
+  margin-bottom: 8px;
+}
+
+.history-filter select {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px;
+  border: 1px solid #d5ded9;
+  border-radius: 10px;
+  background: #f8faf9;
+  color: #24332e;
+  font-size: 16px;
+}
+
+.history-card {
+  background: white;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.history-date {
+  color: #718079;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.history-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.history-km {
+  font-size: 24px;
+  font-weight: bold;
+  color: #237b61;
+  white-space: nowrap;
+}
+
+.history-memo {
+  font-size: 13px;
+  color: #718079;
+  line-height: 1.6;
+  margin-top: 10px;
+  white-space: pre-wrap;
+}
+
+
+/* シューズの引退管理 */
+
+.retire-button,
+.restore-button {
+  flex: 1;
+  min-height: 44px;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.retire-button {
+  background: #edf0f2;
+  color: #59636b;
+}
+
+.restore-button {
+  background: #e5f0eb;
+  color: #237b61;
+}
+
+.retired-section {
+  margin-top: 24px;
+  margin-bottom: 20px;
+}
+
+.retired-section summary {
+  padding: 16px;
+  background: #e5e9e7;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #59636b;
+  cursor: pointer;
+}
+
+.retired-list {
+  margin-top: 12px;
+}
+
+.retired-card {
+  background: #f9faf9;
+  border: 1px solid #d5ded9;
+}
+
+.retired-card .shoe-distance {
+  color: #718079;
+}
+
+.retired-date {
+  color: #718079;
+  font-size: 13px;
+  margin-top: 8px;
+}
