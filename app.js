@@ -9,11 +9,18 @@ document.addEventListener("DOMContentLoaded", () => {
   // 保存済みデータの読み込み
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
+
     if (saved) {
       shoes = JSON.parse(saved);
+
       if (!Array.isArray(shoes)) {
         throw new Error("Invalid data");
       }
+
+      shoes = shoes.map((shoe) => ({
+        ...shoe,
+        runs: shoe.runs ?? []
+      }));
     }
   } catch (error) {
     alert("データを読み込めませんでした。");
@@ -27,18 +34,41 @@ document.addEventListener("DOMContentLoaded", () => {
         STORAGE_KEY,
         JSON.stringify(nextShoes)
       );
+
       shoes = nextShoes;
       return true;
+
     } catch (error) {
       alert("データを保存できませんでした。");
       return false;
     }
   }
 
-  // 数値の表示形式
+  // 小数点以下2桁に丸める
+  function roundDistance(value) {
+    return Math.round(value * 100) / 100;
+  }
+
+  // 距離の表示形式
   function formatDistance(value) {
-    return Number(value.toFixed(2))
+    return roundDistance(value)
       .toLocaleString("ja-JP");
+  }
+
+  // 今日の日付を取得
+  function today() {
+    const now = new Date();
+
+    const year = now.getFullYear();
+    const month = String(
+      now.getMonth() + 1
+    ).padStart(2, "0");
+
+    const day = String(
+      now.getDate()
+    ).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
   }
 
   // ホーム画面の更新
@@ -105,18 +135,30 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ホーム画面に戻る
-  function showHome() {
-    $("home-screen").hidden = false;
-    $("form-screen").hidden = true;
-    $("bottom-nav").hidden = false;
-    $("add-shoe").hidden = false;
-    editingId = null;
-    renderHome();
+  // 画面の切り替え
+  function showScreen(screenId) {
+
+    ["home-screen", "form-screen", "run-screen"]
+      .forEach((id) => {
+        $(id).hidden = id !== screenId;
+      });
+
+    const isHome = screenId === "home-screen";
+
+    $("bottom-nav").hidden = !isHome;
+    $("add-shoe").hidden = !isHome;
+
     window.scrollTo(0, 0);
   }
 
-  // 登録・編集画面を開く
+  // ホーム画面に戻る
+  function showHome() {
+    editingId = null;
+    showScreen("home-screen");
+    renderHome();
+  }
+
+  // シューズ登録・編集画面
   function openForm(shoe = null) {
 
     $("shoe-form").reset();
@@ -147,22 +189,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     $("memo").value = shoe?.memo ?? "";
 
-    $("home-screen").hidden = true;
-    $("form-screen").hidden = false;
-    $("bottom-nav").hidden = true;
-    $("add-shoe").hidden = true;
-
-    window.scrollTo(0, 0);
+    showScreen("form-screen");
   }
 
-  // 登録・編集内容の保存
+  // シューズ登録・編集内容の保存
   $("shoe-form").addEventListener("submit", (event) => {
 
     event.preventDefault();
 
     const name = $("shoe-name").value.trim();
+
     const initialDistance =
       $("initial-distance").valueAsNumber;
+
     const target =
       $("target-distance").valueAsNumber;
 
@@ -175,6 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
         initialDistance < 0 ||
         !Number.isFinite(target) ||
         target <= 0) {
+
       alert("走行距離を正しく入力してください。");
       return;
     }
@@ -193,11 +233,14 @@ document.addEventListener("DOMContentLoaded", () => {
       name: name,
       usage: $("usage").value,
       initialDistance: initialDistance,
-      distance: initialDistance + recordedDistance,
+      distance: roundDistance(
+        initialDistance + recordedDistance
+      ),
       target: target,
       purchaseDate: $("purchase-date").value,
       purchasePrice: $("purchase-price").value,
-      memo: $("memo").value.trim()
+      memo: $("memo").value.trim(),
+      runs: existing?.runs ?? []
     };
 
     const nextShoes = existing
@@ -223,6 +266,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const confirmed = confirm(
       shoe.name + "を削除しますか？\n" +
+      "走行記録も削除されます。\n" +
       "削除したデータは元に戻せません。"
     );
 
@@ -236,6 +280,146 @@ document.addEventListener("DOMContentLoaded", () => {
       renderHome();
     }
   }
+
+  // 走行記録画面を開く
+  function openRunForm() {
+
+    if (shoes.length === 0) {
+      alert("先にシューズを登録してください。");
+      return;
+    }
+
+    $("run-form").reset();
+
+    const select = $("run-shoe");
+    select.replaceChildren();
+
+    shoes.forEach((shoe) => {
+
+      const option = document.createElement("option");
+
+      option.value = shoe.id;
+      option.textContent = [
+        shoe.brand,
+        shoe.name
+      ].filter(Boolean).join(" ");
+
+      select.appendChild(option);
+
+    });
+
+    $("run-date").value = today();
+    $("run-date").max = today();
+
+    showScreen("run-screen");
+    updateRunPreview();
+  }
+
+  // 加算後の距離をプレビュー
+  function updateRunPreview() {
+
+    const shoe = shoes.find(
+      (item) => item.id === $("run-shoe").value
+    );
+
+    const distance =
+      $("run-distance").valueAsNumber;
+
+    const validDistance =
+      Number.isFinite(distance) && distance > 0;
+
+    const current = shoe?.distance ?? 0;
+
+    const next = current +
+      (validDistance ? distance : 0);
+
+    $("run-current-distance").textContent =
+      formatDistance(current) + " km";
+
+    $("run-next-distance").textContent =
+      formatDistance(next) + " km";
+
+    $("save-run").disabled =
+      !shoe || !validDistance;
+  }
+
+  // 入力変更時にプレビューを更新
+  $("run-shoe").addEventListener(
+    "change", updateRunPreview
+  );
+
+  $("run-distance").addEventListener(
+    "input", updateRunPreview
+  );
+
+  // 走行記録の保存
+  $("run-form").addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    const shoeId = $("run-shoe").value;
+    const date = $("run-date").value;
+
+    const distance =
+      $("run-distance").valueAsNumber;
+
+    const memo = $("run-memo").value.trim();
+
+    const shoe = shoes.find(
+      (item) => item.id === shoeId
+    );
+
+    if (!shoe) {
+      alert("シューズを選択してください。");
+      return;
+    }
+
+    if (!date || date > today()) {
+      alert("走行日を正しく入力してください。");
+      return;
+    }
+
+    if (!Number.isFinite(distance) ||
+        distance <= 0) {
+      alert("走行距離を正しく入力してください。");
+      return;
+    }
+
+    // 走行記録を作成
+    const run = {
+      id: crypto.randomUUID(),
+      date: date,
+      distance: roundDistance(distance),
+      memo: memo,
+      source: "manual",
+      externalId: null,
+      createdAt: new Date().toISOString()
+    };
+
+    // 走行距離を加算
+    const nextShoes = shoes.map((item) => {
+
+      if (item.id !== shoeId) return item;
+
+      return {
+        ...item,
+        distance: roundDistance(
+          item.distance + run.distance
+        ),
+        runs: [...item.runs, run]
+      };
+
+    });
+
+    $("save-run").disabled = true;
+
+    if (saveData(nextShoes)) {
+      showHome();
+    } else {
+      updateRunPreview();
+    }
+
+  });
 
   // 各ボタンの動作
   $("add-shoe").addEventListener(
@@ -258,15 +442,31 @@ document.addEventListener("DOMContentLoaded", () => {
     "click", showHome
   );
 
-  // 未実装機能の案内
+  $("run-back-button").addEventListener(
+    "click", showHome
+  );
+
+  $("run-cancel-button").addEventListener(
+    "click", showHome
+  );
+
+  // 走行記録・未実装ボタン
   document.querySelectorAll("[data-feature]")
     .forEach((button) => {
+
       button.addEventListener("click", () => {
-        alert(
-          button.dataset.feature +
-          "は次の工程で実装します。"
-        );
+
+        if (button.dataset.feature === "走行記録") {
+          openRunForm();
+        } else {
+          alert(
+            button.dataset.feature +
+            "は次の工程で実装します。"
+          );
+        }
+
       });
+
     });
 
   // 初期画面の表示
