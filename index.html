@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <title>シューズログ</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f3f5f4;
+      padding: 24px;
+      text-align: center;
+    }
+    h1 {
+      color: #237b61;
+    }
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 16px;
+    }
+    button {
+      background: #237b61;
+      color: white;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>シューズログ</h1>
+  <div class="card">
+    <h2>開発環境テスト</h2>
+    <p id="message">ボタンを押してください</p>
+    <button onclick="test()">
+      動作確認
+    </button>
+  </div>
+  <script>
+    function test() {
+      document.getElementById("message")
+        .textContent = "動作確認成功！";
+    }
+  </script>
+</body>
+</html>
