@@ -4,46 +4,64 @@
   <meta charset="UTF-8">
   <meta name="viewport"
         content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#237b61">
   <title>シューズログ</title>
-  <style>
-    body {
-      font-family: sans-serif;
-      background: #f3f5f4;
-      padding: 24px;
-      text-align: center;
-    }
-    h1 {
-      color: #237b61;
-    }
-    .card {
-      background: white;
-      padding: 24px;
-      border-radius: 16px;
-    }
-    button {
-      background: #237b61;
-      color: white;
-      border: none;
-      padding: 14px 24px;
-      border-radius: 10px;
-      font-size: 16px;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <h1>シューズログ</h1>
-  <div class="card">
-    <h2>開発環境テスト</h2>
-    <p id="message">ボタンを押してください</p>
-    <button onclick="test()">
-      動作確認
+
+  <header>
+    <h1>シューズログ</h1>
+    <button class="add-button"
+            aria-label="シューズを登録"
+            data-feature="シューズ登録">＋</button>
+  </header>
+
+  <main>
+    <section class="summary">
+      <div class="summary-card">
+        <span>使用中のシューズ</span>
+        <strong>0 <small>足</small></strong>
+      </div>
+      <div class="summary-card">
+        <span>累積走行距離</span>
+        <strong>0 <small>km</small></strong>
+      </div>
+    </section>
+
+    <h2>マイシューズ</h2>
+
+    <section class="empty-card">
+      <div class="shoe-icon">👟</div>
+      <h3>シューズが登録されていません</h3>
+      <p>最初のシューズを登録しましょう</p>
+      <button class="primary-button"
+              data-feature="シューズ登録">
+        ＋ シューズを登録
+      </button>
+    </section>
+
+    <button class="primary-button full-width"
+            data-feature="走行記録">
+      ＋ 走行記録
     </button>
-  </div>
-  <script>
-    function test() {
-      document.getElementById("message")
-        .textContent = "動作確認成功！";
-    }
-  </script>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="active" aria-current="page">
+      <span>⌂</span>
+      ホーム
+    </button>
+    <button data-feature="走行履歴">
+      <span>◷</span>
+      履歴
+    </button>
+    <button data-feature="設定">
+      <span>⚙</span>
+      設定
+    </button>
+  </nav>
+
 </body>
 </html>
