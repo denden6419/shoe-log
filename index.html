@@ -14,30 +14,39 @@
   <header>
     <h1>シューズログ</h1>
     <button class="add-button"
-            aria-label="シューズを登録"
-            data-feature="シューズ登録">＋</button>
+            id="add-shoe"
+            aria-label="シューズを登録">＋</button>
   </header>
 
-  <main>
+  <main id="home-screen">
+
     <section class="summary">
       <div class="summary-card">
         <span>使用中のシューズ</span>
-        <strong>0 <small>足</small></strong>
+        <strong>
+          <b id="shoe-count">0</b>
+          <small>足</small>
+        </strong>
       </div>
       <div class="summary-card">
         <span>累積走行距離</span>
-        <strong>0 <small>km</small></strong>
+        <strong>
+          <b id="total-distance">0</b>
+          <small>km</small>
+        </strong>
       </div>
     </section>
 
     <h2>マイシューズ</h2>
 
-    <section class="empty-card">
+    <section id="shoe-list"></section>
+
+    <section class="empty-card" id="empty-state">
       <div class="shoe-icon">👟</div>
       <h3>シューズが登録されていません</h3>
       <p>最初のシューズを登録しましょう</p>
       <button class="primary-button"
-              data-feature="シューズ登録">
+              id="first-shoe">
         ＋ シューズを登録
       </button>
     </section>
@@ -46,10 +55,100 @@
             data-feature="走行記録">
       ＋ 走行記録
     </button>
+
   </main>
 
-  <nav class="bottom-nav">
-    <button class="active" aria-current="page">
+  <!-- シューズ登録・編集画面 -->
+  <main id="form-screen" hidden>
+
+    <button id="back-button"
+            class="back-button">
+      ＜ ホームに戻る
+    </button>
+
+    <h2 id="form-title">シューズ登録</h2>
+
+    <form id="shoe-form" class="form-card">
+
+      <label for="brand">メーカー</label>
+      <input id="brand" type="text"
+             maxlength="50"
+             placeholder="例：ASICS">
+
+      <label for="shoe-name">
+        シューズ名（必須）
+      </label>
+      <input id="shoe-name" type="text"
+             maxlength="100" required
+             placeholder="例：GT-2000 14">
+
+      <label for="usage">使用用途</label>
+      <select id="usage">
+        <option>ジョグ</option>
+        <option>ロング走</option>
+        <option>リカバリー</option>
+        <option>テンポ走</option>
+        <option>スピード練習</option>
+        <option>レース</option>
+        <option>その他</option>
+      </select>
+
+      <label for="initial-distance">
+        登録前の累積走行距離（km）
+      </label>
+      <input id="initial-distance"
+             type="number"
+             min="0" step="0.01"
+             value="0" required>
+      <p class="field-note">
+        既に使用しているシューズの
+        走行距離を入力できます。
+      </p>
+
+      <label for="target-distance">
+        交換目安距離（km）
+      </label>
+      <input id="target-distance"
+             type="number"
+             min="1" step="1"
+             value="800" required>
+
+      <label for="purchase-date">
+        購入日（任意）
+      </label>
+      <input id="purchase-date" type="date">
+
+      <label for="purchase-price">
+        購入金額（円・任意）
+      </label>
+      <input id="purchase-price"
+             type="number" min="0" step="1"
+             placeholder="例：15000">
+
+      <label for="memo">メモ（任意）</label>
+      <textarea id="memo" rows="3"
+                maxlength="500"
+                placeholder="使用感など"></textarea>
+
+      <button type="submit"
+              class="primary-button full-width"
+              id="save-shoe">
+        登録する
+      </button>
+
+      <button type="button"
+              class="cancel-button"
+              id="cancel-button">
+        キャンセル
+      </button>
+
+    </form>
+
+  </main>
+
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="active" id="home-button"
+            aria-current="page">
       <span>⌂</span>
       ホーム
     </button>
