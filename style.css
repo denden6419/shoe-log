@@ -196,6 +196,7 @@ main {
 .form-card select,
 .form-card textarea {
   display: block;
+
   width: 100%;
   min-width: 0;
   min-height: 46px;
@@ -289,4 +290,44 @@ main {
 .delete-button {
   background: #fcecec;
   color: #c0392b;
+}
+/* 走行記録・累積距離プレビュー */
+.run-preview {
+  background: #e5f0eb;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 24px;
+}
+
+.run-preview p {
+  color: #718079;
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+
+.run-preview-values {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#run-current-distance {
+  font-size: 20px;
+  color: #718079;
+}
+
+#run-next-distance {
+  font-size: 26px;
+  color: #237b61;
+}
+
+#run-preview-values span {
+  color: #718079;
+}
+
+#save-run:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
