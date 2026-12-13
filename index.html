@@ -146,6 +146,79 @@
 
   </main>
 
+  <!-- 走行記録画面 -->
+  <main id="run-screen" hidden>
+
+    <button id="run-back-button"
+            class="back-button">
+      ＜ ホームに戻る
+    </button>
+
+    <h2>走行記録</h2>
+
+    <form id="run-form" class="form-card">
+
+      <label for="run-shoe">
+        使用シューズ
+      </label>
+      <select id="run-shoe" required>
+      </select>
+
+      <label for="run-date">
+        走行日
+      </label>
+      <input id="run-date"
+             type="date" required>
+
+      <label for="run-distance">
+        走行距離（km）
+      </label>
+      <input id="run-distance"
+             type="number"
+             min="0.01"
+             step="0.01"
+             placeholder="例：10.0"
+             required>
+
+      <label for="run-memo">
+        メモ（任意）
+      </label>
+      <textarea id="run-memo"
+                rows="3"
+                maxlength="500"
+                placeholder="朝ジョグなど"></textarea>
+
+      <section class="run-preview">
+        <p>記録後の累積走行距離</p>
+        <div class="run-preview-values">
+          <span id="run-current-distance">
+            0 km
+          </span>
+          <span>→</span>
+          <strong id="run-next-distance">
+            0 km
+          </strong>
+        </div>
+      </section>
+
+      <button type="submit"
+              class="primary-button full-width"
+              id="save-run">
+        走行記録を保存
+      </button>
+
+      <button type="button"
+              class="cancel-button"
+              id="run-cancel-button">
+        キャンセル
+      </button>
+
+    </form>
+
+  </main>
+
+
+  
   <nav class="bottom-nav" id="bottom-nav">
     <button class="active" id="home-button"
             aria-current="page">
