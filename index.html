@@ -19,22 +19,29 @@
   </header>
 
   <main id="home-screen">
-
     <section class="summary">
+
       <div class="summary-card">
         <span>使用中のシューズ</span>
         <strong>
-          <b id="shoe-count">0</b>
-          <small>足</small>
+          <b id="shoe-count">0</b><small>足</small>
         </strong>
       </div>
+
       <div class="summary-card">
+        <span>引退済みシューズ</span>
+        <strong>
+          <b id="retired-count">0</b><small>足</small>
+        </strong>
+      </div>
+
+      <div class="summary-card summary-wide">
         <span>累積走行距離</span>
         <strong>
-          <b id="total-distance">0</b>
-          <small>km</small>
+          <b id="total-distance">0</b><small>km</small>
         </strong>
       </div>
+
     </section>
 
     <h2>マイシューズ</h2>
@@ -217,7 +224,55 @@
 
   </main>
 
+  <!-- 走行履歴画面 -->
+  <main id="history-screen" hidden>
 
+    <h2>走行履歴</h2>
+
+    <section class="history-filter">
+      <label for="history-shoe">
+        シューズで絞り込む
+      </label>
+
+      <select id="history-shoe">
+        <option value="all">
+          すべてのシューズ
+        </option>
+      </select>
+    </section>
+
+    <section class="summary">
+
+      <div class="summary-card">
+        <span>記録件数</span>
+        <strong>
+          <b id="history-count">0</b>
+          <small>件</small>
+        </strong>
+      </div>
+
+      <div class="summary-card">
+        <span>記録距離</span>
+        <strong>
+          <b id="history-distance">0</b>
+          <small>km</small>
+        </strong>
+      </div>
+
+    </section>
+
+    <h2>記録一覧</h2>
+
+    <section id="history-list"></section>
+
+    <section class="empty-card"
+             id="history-empty">
+      <div class="shoe-icon">📝</div>
+      <h3>走行記録がありません</h3>
+      <p>走行記録を追加しましょう</p>
+    </section>
+
+  </main>
   
   <nav class="bottom-nav" id="bottom-nav">
     <button class="active" id="home-button"
